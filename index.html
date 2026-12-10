@@ -2290,7 +2290,7 @@
                     return `
                         <div class="dictation-card-container ${needsBottomPadding ? 'has-correction-padding' : ''} w-full rounded-2xl p-4 sm:px-5 ${mcqVisual.boxClass} flex items-start gap-3.5 transition-colors">
                             <span class="w-9 h-9 mt-0.5 rounded-full ${mcqVisual.badgeClass} font-bold text-[15px] flex items-center justify-center shrink-0">
-                                B
+                                ${optKey}
                             </span>
                             <div class="flex-1 min-w-0">
                                 ${optRendered.html}
@@ -2367,11 +2367,11 @@
                     <!-- Nút Dịch (chỉ hiện sau khi nộp bài) -->
                     ${translateButtonSectionHTML}
 
-                    <!-- Khung câu hỏi QUESTION (ký hiệu A) -->
+                    <!-- Khung câu hỏi QUESTION (số thứ tự câu 1–10) -->
                     <div class="mb-5">
                         <div class="text-[12.5px] font-bold uppercase tracking-wider text-gray-400 mb-2">QUESTION</div>
                         <div class="dictation-card-container ${(showResult && questionRendered.hasCorrections) ? 'has-correction-padding' : ''} w-full rounded-2xl p-4 sm:px-5 border border-gray-200 bg-white flex items-start gap-3.5 transition-colors">
-                            <span class="w-9 h-9 mt-0.5 rounded-full bg-[#ea580c] text-white font-bold text-[15px] flex items-center justify-center shrink-0">A</span>
+                            <span class="w-9 h-9 mt-0.5 rounded-full bg-[#ea580c] text-white font-bold text-[15px] flex items-center justify-center shrink-0">${qItem.id}</span>
                             <div class="flex-1 min-w-0 font-medium">
                                 ${questionRendered.html}
                                 ${showTranslation ? `<div class="translation-line font-normal">${qItem.question.vi}</div>` : ''}
@@ -2379,7 +2379,7 @@
                         </div>
                     </div>
 
-                    <!-- Ba khung câu trả lời RESPONSES (ký hiệu B) -->
+                    <!-- Ba khung câu trả lời RESPONSES (ký hiệu A, B, C) -->
                     <div>
                         <div class="text-[12.5px] font-bold uppercase tracking-wider text-gray-400 mb-2">RESPONSES</div>
                         <div class="space-y-3.5">
